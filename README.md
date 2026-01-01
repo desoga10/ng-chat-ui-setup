@@ -1,76 +1,20 @@
-<!-- ## Database Table Schema -->
-## users table
+# Realtime Chat Application (Angular 20 & Supabase)
 
-* id (uuid)
-* full_name (text)
-* avatar_url (text)
+## Student Details
+* Name: [MUHAMMAD AQIL BIN RASLI]
+* Student ID: [2024420932]
+* Group: [CDCS2703A]
+* Lecturer Name: [MUHAMMAD ATIF BIN RAMLAN]
 
-## Creating a users table
+---
 
-```sql
-CREATE TABLE public.users (
-   id uuid not null references auth.users on delete cascade,
-   full_name text NULL,
-   avatar_url text NULL,
-   primary key (id)
-);
-```
+## Project Background
+This project is a real-time communication platform built with a focus on secure user data management and live messaging. It utilizes Supabase for backend services, including authentication and PostgreSQL database management.
 
-## Enable Row Level Security
+---
 
-```sql
-ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
-```
+### Challenges Faced
+During the development of this chat app, I encountered several challenges such as setting up real-time data syncing and configuring security rules. 
 
-## Permit Users Access Their Profile
-
-```sql
-CREATE POLICY "Permit Users to Access Their Profile"
-  ON public.users
-  FOR SELECT
-  USING ( auth.uid() = id );
-```
-
-## Permit Users to Update Their Profile
-
-```sql
-CREATE POLICY "Permit Users to Update Their Profile"
-  ON public.users
-  FOR UPDATE
-  USING ( auth.uid() = id );
-```
-
-## Supabase Functions
-
-```sql
-CREATE
-OR REPLACE FUNCTION public.user_profile() RETURNS TRIGGER AS $$ BEGIN INSERT INTO public.users (id, full_name,avatar_url)
-VALUES
-  (
-    NEW.id,
-    NEW.raw_user_meta_data ->> 'full_name'::TEXT,
-    NEW.raw_user_meta_data ->> 'avatar_url'::TEXT,
-  );
-RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-```
-
-## Supabase Trigger
-
-```sql
-  CREATE TRIGGER
-  create_user_trigger
-  AFTER INSERT ON auth.users
-  FOR EACH ROW
-  EXECUTE PROCEDURE
-    public.user_profile();
-```
-
-## Chat_Messages table (Real Time)
-
-* id (uuid)
-* Created At (date)
-* text (text)
-* editable (boolean)
-* sender (uuid)
+### Learning Experience
+I have learned how to integrate cloud services with a modern Angular application and manage a project's lifecycle through GitHub.
